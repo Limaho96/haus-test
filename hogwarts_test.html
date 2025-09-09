@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Zauber-AG Haus-Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+    .question { margin-bottom: 20px; }
+    button { padding: 10px 20px; margin: 5px; border-radius: 10px; border: none; cursor: pointer; }
+    button:hover { opacity: 0.8; }
+    #result { font-size: 1.4em; margin-top: 30px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>✨ Welches Zauberhaus passt zu dir? ✨</h1>
+  <div id="quiz"></div>
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      {
+        text: "Wenn du ein Tier als Begleiter hättest, wäre es …",
+        answers: [
+          { text: "🦁 Löwe", house: "Löwe" },
+          { text: "🦉 Eule", house: "Eule" },
+          { text: "🐍 Schlange", house: "Schlange" },
+          { text: "🦡 Dachs", house: "Dachs" }
+        ]
+      },
+      {
+        text: "Was machst du am liebsten?",
+        answers: [
+          { text: "⚔️ Abenteuer erleben", house: "Löwe" },
+          { text: "📚 Rätsel lösen oder lesen", house: "Eule" },
+          { text: "🎭 Neues ausprobieren", house: "Schlange" },
+          { text: "❤️ Freunde helfen", house: "Dachs" }
+        ]
+      },
+      {
+        text: "Du findest eine Schatzkiste. Was tust du?",
+        answers: [
+          { text: "Sofort öffnen!", house: "Löwe" },
+          { text: "Erst untersuchen", house: "Eule" },
+          { text: "Einen Trick probieren", house: "Schlange" },
+          { text: "Mit Freunden teilen", house: "Dachs" }
+        ]
+      }
+    ];
+
+    let current = 0;
+    let scores = { Löwe: 0, Eule: 0, Schlange: 0, Dachs: 0 };
+
+    function showQuestion() {
+      const q = questions[current];
+      const div = document.getElementById("quiz");
+      div.innerHTML = `<div class='question'><h2>${q.text}</h2></div>`;
+      q.answers.forEach(a => {
+        const btn = document.createElement("button");
+        btn.textContent = a.text;
+        btn.onclick = () => selectAnswer(a.house);
+        div.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(house) {
+      scores[house]++;
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      let topHouse = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+      document.getElementById("quiz").innerHTML = "";
+      document.getElementById("result").innerHTML = `🎉 Dein Zauberhaus ist: <span style='color:darkblue'>${topHouse}</span>!`;
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
